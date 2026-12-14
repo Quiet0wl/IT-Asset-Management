@@ -1,0 +1,12 @@
+.note {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  width: 100%; min-width: 72px; max-width: 260px; min-height: 30px; padding: 4px 8px; margin: -4px -8px;
+  border: 1px dashed transparent; border-radius: var(--r-sm); background: none; color: var(--text); text-align: start; font-size: calc(13.5px * var(--fs)); line-height: 1.35;
+}
+.note:hover, .note:focus-visible { border-color: var(--line-2); background: var(--panel-2); }
+.empty { color: var(--muted); }
+.input {
+  width: 100%; min-width: 120px; max-width: 280px; height: 32px; padding: 0 8px; margin: -4px -8px;
+  border: 1px solid var(--accent-ink); border-radius: var(--r-sm); background: var(--panel); color: var(--text); font-size: calc(13.5px * var(--fs)); outline: none;
+}
+.full { display: block; max-width: none; }

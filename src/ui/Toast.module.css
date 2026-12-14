@@ -1,0 +1,13 @@
+.stack { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 100; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 10px; max-width: min(520px, calc(100vw - 32px));
+  background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: var(--r); font-weight: 500; box-shadow: var(--shadow);
+}
+.error { background: var(--bad); color: #fff; }
+.toast button { background: none; border: 0; color: inherit; opacity: .75; padding: 0; display: grid; }
+.toast button:hover { opacity: 1; }
+@media (max-width: 760px) { .stack { bottom: calc(96px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .toast { animation: rise .18s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+}

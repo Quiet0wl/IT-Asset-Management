@@ -1,0 +1,2 @@
+.tag { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-weight: 500; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }

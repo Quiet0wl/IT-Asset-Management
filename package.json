@@ -1,0 +1,48 @@
+{
+  "name": "nukhbawi-it",
+  "private": true,
+  "version": "1.0.0",
+  "description": "IT asset and custody management: inventory, acknowledgements, maintenance and HR sync.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "demo": "vite --config prototype/vite.config.ts",
+    "build:demo": "vite build --config prototype/vite.config.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "postinstall": "node scripts/prepare-assets.mjs",
+    "assets": "node scripts/prepare-assets.mjs"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
+    "@supabase/supabase-js": "2.118.0",
+    "@tanstack/react-query": "5.105.3",
+    "@tesseract.js-data/eng": "1.0.0",
+    "bidi-js": "1.1.0",
+    "docx": "9.15.2",
+    "harfbuzzjs": "1.6.4",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "pizzip": "3.3.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.1",
+    "tesseract.js": "7.0.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "typescript": "5.9.3",
+    "vite": "8.3.5",
+    "vitest": "5.1.0"
+  }
+}

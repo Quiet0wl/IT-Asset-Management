@@ -1,0 +1,38 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: var(--control-h); padding: 0 14px; border-radius: var(--r-sm);
+  border: 1px solid var(--line-2); background: var(--panel); color: var(--text);
+  font-weight: 500; white-space: nowrap; transition: background .12s, border-color .12s, opacity .12s;
+}
+.btn:hover:not(:disabled) { background: var(--panel-2); border-color: var(--muted); }
+.btn:disabled { opacity: .55; }
+.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.primary:hover:not(:disabled) { background: var(--text); border-color: var(--text); opacity: .88; }
+.accent { border-color: var(--accent-ink); color: var(--accent-ink); }
+.accent:hover:not(:disabled) { background: rgba(var(--accent-rgb), .12); border-color: var(--accent-ink); }
+.danger { border-color: var(--bad); color: var(--bad); }
+.danger:hover:not(:disabled) { background: var(--bad-bg); border-color: var(--bad); }
+.ghost { border-color: transparent; background: transparent; }
+.ghost:hover:not(:disabled) { background: var(--panel-2); border-color: transparent; }
+.sm { height: 32px; padding: 0 10px; font-size: calc(14px * var(--fs)); }
+.block { width: 100%; }
+.spinner {
+  width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-inline-end-color: transparent;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.icon {
+  width: 32px; height: 32px; padding: 0; border-radius: var(--r-sm); border: 1px solid transparent;
+  background: transparent; color: var(--muted); display: inline-grid; place-items: center;
+}
+.icon:hover:not(:disabled) { color: var(--text); background: var(--panel-2); border-color: var(--line-2); }
+.icon:disabled { opacity: .5; }
+.iconDanger:hover:not(:disabled) { color: var(--bad); }
+
+.tip {
+  position: fixed; inset: auto; margin: 0; z-index: 300; width: max-content; padding: 4px 8px; border: 0; border-radius: var(--r-sm);
+  background: var(--text); color: var(--bg); font: 500 calc(12.5px * var(--fs))/1.35 var(--body); text-align: center; white-space: normal;
+  box-shadow: var(--shadow-sm); pointer-events: none; overflow: hidden; animation: tip .1s linear .35s backwards;
+}
+@keyframes tip { from { opacity: 0; } }

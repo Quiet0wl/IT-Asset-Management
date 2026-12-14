@@ -1,0 +1,13 @@
+.contact { display: flex; flex-direction: column; gap: 1px; font-size: calc(14px * var(--fs)); color: var(--text-2); }
+.contact a { color: inherit; }
+.contact a:hover { color: var(--accent-ink); }
+@media (max-width: 1600px) { .contact { font-size: calc(13px * var(--fs)); } }
+.syncFailure { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--bad); border-radius: var(--r); background: var(--bad-bg); }
+.syncFailure > svg { color: var(--bad); flex: none; margin-top: 2px; }
+.syncFailure p { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: calc(14px * var(--fs)); }
+.number { font-variant-numeric: tabular-nums; letter-spacing: .03em; color: var(--text-2); }
+
+.top { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr); gap: 20px; align-items: start; margin-bottom: 20px; }
+.stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.headRow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 1000px) { .top { grid-template-columns: 1fr; } }

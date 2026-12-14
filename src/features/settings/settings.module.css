@@ -1,0 +1,26 @@
+.swatchCell { display: flex; align-items: center; gap: 10px; }
+.swatch { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+.colorInput { width: 42px; height: 32px; padding: 2px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--panel); cursor: pointer; }
+.hexInput { width: 100px; }
+.template { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line); overflow: hidden; font-weight: 600; font-size: calc(13px * var(--fs)); }
+.logo:has(img) { background: none; border: 0; border-radius: 0; }
+.logo img { width: 100%; height: 100%; object-fit: contain; }
+.logoRow { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel-2); margin-bottom: 14px; }
+.logoActions { display: flex; flex-direction: column; gap: 8px; font-size: calc(13.5px * var(--fs)); }
+.grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 20px; align-items: start; }
+
+.mapping { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.preview { overflow-x: auto; }
+.previewCount { color: var(--muted); font-size: calc(13px * var(--fs)); }
+.result { padding: 12px 14px; border-radius: var(--r); background: var(--ok-bg); }
+.kindRow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.steps { display: flex; flex-direction: column; gap: 20px; }
+.missing { color: var(--bad); }
+.fileGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.fileLabel { font-weight: 500; margin-bottom: 6px; }
+.progress { width: 100%; height: 10px; accent-color: var(--accent-ink); margin-bottom: 8px; }
+.reasons { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 14px; padding-inline-start: 18px; list-style: disc; }
+.reason { font-weight: 500; }
+.reasonItems { color: var(--muted); font-size: calc(13px * var(--fs)); overflow-wrap: anywhere; }
+@media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }

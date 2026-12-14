@@ -1,0 +1,22 @@
+.page { display: flex; flex-direction: column; gap: 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; color: var(--text-2); font-size: calc(13.5px * var(--fs)); }
+.legendItem { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
+.dot[data-level="view"] { background: var(--text-2); }
+.dot[data-level="edit"] { background: var(--accent-ink); }
+
+.what { min-width: 220px; }
+.role { width: 1%; white-space: nowrap; text-align: center; }
+
+.levels { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--r-sm); overflow: hidden; }
+.level {
+  min-width: 58px; padding: 4px 9px; border: 0; background: var(--panel); color: var(--muted);
+  font-size: calc(12.5px * var(--fs)); font-weight: 500; cursor: pointer;
+}
+.level + .level { border-inline-start: 1px solid var(--line-2); }
+.level:hover:not(:disabled) { background: var(--panel-3); color: var(--text); }
+.level:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+.level:disabled { cursor: default; }
+.level[aria-checked="true"][data-level="hidden"] { background: var(--panel-3); color: var(--text-2); }
+.level[aria-checked="true"][data-level="view"] { background: var(--text-2); color: var(--panel); }
+.level[aria-checked="true"][data-level="edit"] { background: var(--accent); color: var(--accent-contrast); }

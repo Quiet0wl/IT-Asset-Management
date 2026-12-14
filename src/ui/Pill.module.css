@@ -1,0 +1,15 @@
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: calc(13px * var(--fs)); font-weight: 500; border: 1px solid var(--line-2); color: var(--text-2); white-space: nowrap; line-height: 1.4; }
+.ok { border-color: var(--ok); color: var(--ok); }
+.warn { border-color: var(--warn); color: var(--warn); }
+.bad { border-color: var(--bad); color: var(--bad); }
+.accent { border-color: var(--accent-ink); color: var(--accent-ink); }
+.info { border-color: var(--line-2); color: var(--info); }
+.muted { color: var(--muted); }
+
+.dot { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
+.dotOk::before { background: var(--ok); }
+.dotAccent::before { background: var(--accent-ink); }
+.dotBad::before { background: var(--bad); }
+.dotWarn::before { background: var(--warn); }
+.dotMuted { color: var(--muted); }

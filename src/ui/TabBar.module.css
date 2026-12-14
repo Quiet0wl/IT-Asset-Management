@@ -1,0 +1,8 @@
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; overflow-x: auto; }
+.tab { padding: 10px 14px; color: var(--muted); font-weight: 500; white-space: nowrap; border-bottom: 2px solid transparent; }
+.tab:hover { color: var(--text); text-decoration: none; }
+.tabActive { color: var(--text); border-bottom-color: var(--accent-ink); }
+@media (max-width: 760px) {
+  .tabs { gap: 0; margin-bottom: 12px; }
+  .tab { padding: 8px 10px; font-size: calc(14px * var(--fs)); }
+}

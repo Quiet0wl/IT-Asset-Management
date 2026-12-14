@@ -1,0 +1,14 @@
+# Supabase CLI configuration. Only the parts this project relies on are set here.
+project_id = "nukhbawi-it"
+
+[db]
+major_version = 17
+
+[functions.admin-users]
+# The function checks the caller's session and admin role itself; the new publishable/secret keys
+# require the gateway JWT check to be off.
+verify_jwt = false
+
+[functions.dynamics-sync]
+# Called by the daily schedule (with the key kept in the database vault) and by IT users; it checks both itself.
+verify_jwt = false

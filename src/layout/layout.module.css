@@ -1,0 +1,82 @@
+.shell { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); min-height: 100vh; }
+
+.rail {
+  position: sticky; top: 0; height: 100vh; background: var(--panel); border-inline-end: 1px solid var(--line);
+  display: flex; flex-direction: column; padding-block: 18px 16px; padding-inline: 20px 14px; gap: 18px;
+}
+.rail::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 4px; background: var(--accent-ink); }
+.railTop { display: flex; align-items: center; gap: 8px; }
+.railTop > :first-child { flex: 1; min-width: 0; }
+.foldButton { flex: none; }
+.companyBtn {
+  width: 100%; display: flex; align-items: center; gap: 10px; background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: var(--r); padding-block: 10px; padding-inline: 12px 10px; text-align: start; color: var(--text);
+}
+.companyBtn:hover { border-color: var(--line-2); }
+.swatch { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.companyName { flex: 1; min-width: 0; font: 600 calc(16px * var(--fs)) var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.companyChevron { color: var(--muted); display: grid; }
+
+.nav { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow-y: auto; flex: 0 1 auto; }
+.navLink { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: var(--r-sm); color: var(--text-2); font-weight: 500; position: relative; }
+.navLink:hover { background: var(--panel-2); color: var(--text); text-decoration: none; }
+.navLink svg { flex: none; color: var(--muted); }
+.navActive { color: var(--text); background: var(--panel-2); }
+.navActive::after { content: ""; position: absolute; inset-inline-start: 0; top: 9px; bottom: 9px; width: 2px; background: var(--accent-ink); border-radius: 2px; }
+.navActive svg { color: var(--accent-ink); }
+
+.railFoot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.user { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.userName { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: calc(14px * var(--fs)); line-height: 1.3; }
+.userRole { display: block; color: var(--muted); font-size: calc(12px * var(--fs)); }
+.railRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.version { color: var(--muted); font-size: calc(12px * var(--fs)); }
+.languageButton span { font: 700 calc(14px * var(--fs)) var(--display); line-height: 1; }
+.prototypeTag { font-size: calc(11px * var(--fs)); color: var(--accent-ink); border: 1px solid var(--accent-ink); border-radius: 999px; padding: 1px 7px; }
+
+.searchBox { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: var(--r-sm); padding-block: 0; padding-inline: 4px 8px; color: var(--muted); background: var(--panel); }
+.searchBox:focus-within { border-color: var(--accent-ink); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .18); color: var(--text); }
+.searchBox input { flex: 1; min-width: 0; height: 34px; border: 0; background: none; color: var(--text); font-size: calc(14px * var(--fs)); outline: none; }
+.searchBox input::placeholder { color: var(--muted); }
+.searchBox kbd { font: calc(11px * var(--fs)) var(--body); border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+.searchIcon { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: inherit; cursor: text; }
+.searchClear { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); }
+.searchClear:hover { background: var(--panel-2); color: var(--text); }
+.results { flex: 1 0 min(340px, 42vh); display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; margin: 0 -6px -10px; padding: 8px 6px 6px; border-bottom: 1px solid var(--line); }
+.results > :first-child { margin-top: auto; }
+.results > * { flex: none; }
+.resultsGroup { font-size: calc(12px * var(--fs)); font-weight: 600; color: var(--muted); padding: 8px 6px 4px; }
+.resultsNote { color: var(--muted); font-size: calc(13px * var(--fs)); padding: 8px 6px; }
+.hit { display: flex; align-items: flex-start; gap: 9px; width: 100%; padding: 7px 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); text-align: start; }
+.hit:hover, .hit:focus-visible { background: var(--panel-2); outline: none; }
+.hit svg { color: var(--muted); flex: none; margin-top: 2px; }
+.hitText { min-width: 0; display: flex; flex-direction: column; }
+.hitTitle { font-size: calc(14px * var(--fs)); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hitSub { font-size: calc(12px * var(--fs)); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.content { grid-column: 2; padding: 26px var(--gutter) 60px; min-width: 0; }
+
+.shellMini { --rail: 72px; }
+.mini { padding-block: 14px; padding-inline: 14px 10px; }
+.mini .companyName, .mini .companyChevron, .mini .navLink span, .mini .userName, .mini .version, .mini .searchBox input,
+.mini .searchBox kbd, .mini .searchClear, .mini .prototypeTag { display: none; }
+.mini .railTop { flex-direction: column; }
+.mini .companyBtn { justify-content: center; padding: 10px; }
+.mini .navLink { justify-content: center; padding: 10px; }
+.mini .railRow { flex-direction: column; }
+.mini .searchBox { justify-content: center; padding: 3px; }
+.mini .searchIcon { cursor: pointer; }
+.mini .user { justify-content: center; flex-direction: column; }
+.mini .foldButton svg { transform: rotate(180deg); }
+:global([dir="rtl"]) .mini .foldButton svg { transform: none; }
+.mini.railWide { position: fixed; inset-inline-start: 0; top: 0; bottom: 0; width: 300px; z-index: 40; padding-block: 18px 16px; padding-inline: 20px 14px; box-shadow: var(--shadow); }
+.mini.railWide .companyName, .mini.railWide .companyChevron, .mini.railWide .navLink span, .mini.railWide .userName, .mini.railWide .version,
+.mini.railWide .searchBox input, .mini.railWide .searchBox kbd, .mini.railWide .searchClear, .mini.railWide .prototypeTag { display: revert; }
+.mini.railWide .railTop { flex-direction: row; }
+.mini.railWide .companyBtn, .mini.railWide .navLink { justify-content: flex-start; }
+.mini.railWide .navLink { padding: 9px 10px; }
+.mini.railWide .companyBtn { padding-block: 10px; padding-inline: 12px 10px; }
+.mini.railWide .railRow { flex-direction: row; }
+.mini.railWide .searchBox { justify-content: flex-start; padding-block: 0; padding-inline: 4px 8px; }
+.mini.railWide .user { justify-content: flex-start; flex-direction: row; }
+.mini.railWide .foldButton { display: none; }

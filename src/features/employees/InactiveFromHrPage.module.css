@@ -1,0 +1,9 @@
+.list { display: flex; flex-direction: column; gap: 20px; }
+.pager { color: var(--muted); font-size: calc(13px * var(--fs)); }
+.head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.body { display: grid; grid-template-columns: minmax(360px, 2fr) minmax(0, 3fr); align-items: start; }
+.items { min-width: 0; padding-block: 12px 16px; padding-inline: 0 16px; }
+@media (max-width: 1200px) {
+  .body { grid-template-columns: 1fr; }
+  .items { padding: 0 16px 16px; }
+}

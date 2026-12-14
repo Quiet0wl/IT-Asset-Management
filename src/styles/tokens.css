@@ -1,0 +1,80 @@
+:root {
+  color-scheme: dark;
+  --bg: #0A0A0A;
+  --panel: #141414;
+  --panel-2: #1C1C1C;
+  --panel-3: #242424;
+  --text: #F5F5F5;
+  --text-2: #D4D4D4;
+  --muted: #A3A3A3;
+  --line: #262626;
+  --line-2: #333333;
+  --ok: #8DB59C;
+  --ok-bg: rgba(141, 181, 156, .12);
+  --warn: #C9AE7C;
+  --warn-bg: rgba(201, 174, 124, .12);
+  --bad: #C98C8C;
+  --bad-bg: rgba(201, 140, 140, .12);
+  --info: #A3A3A3;
+  --info-bg: rgba(163, 163, 163, .12);
+  --accent: #F5F5F5;
+  --accent-ink: #F5F5F5;
+  --accent-contrast: #0A0A0A;
+  --accent-rgb: 245, 245, 245;
+  --chart-1: #F5F5F5;
+  --chart-2: #A3A3A3;
+  --chart-3: #525252;
+  --scrim: rgba(0, 0, 0, .6);
+  --shadow: 0 16px 40px rgba(0, 0, 0, .45);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, .3);
+
+  --display: 'Familjen Grotesk', system-ui, sans-serif;
+  --body: 'Public Sans', system-ui, sans-serif;
+
+  --r-sm: 6px;
+  --r: 8px;
+  --r-lg: 10px;
+  --rail: 272px;
+  --gutter: clamp(16px, 2.2vw, 36px);
+  --control-h: 38px;
+  --fs: 1;
+}
+
+@media (max-width: 760px) {
+  :root { --control-h: 44px; }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FAFAFA;
+  --panel: #FFFFFF;
+  --panel-2: #F5F5F5;
+  --panel-3: #EBEBEB;
+  --text: #171717;
+  --text-2: #404040;
+  --muted: #737373;
+  --line: #E5E5E5;
+  --line-2: #D4D4D4;
+  --ok: #4F7A5E;
+  --ok-bg: rgba(79, 122, 94, .1);
+  --warn: #8A6D33;
+  --warn-bg: rgba(138, 109, 51, .1);
+  --bad: #9E4F4F;
+  --bad-bg: rgba(158, 79, 79, .1);
+  --info: #737373;
+  --info-bg: rgba(115, 115, 115, .1);
+  --accent: #171717;
+  --accent-ink: #171717;
+  --accent-contrast: #FFFFFF;
+  --accent-rgb: 23, 23, 23;
+  --chart-1: #171717;
+  --chart-2: #737373;
+  --chart-3: #BDBDBD;
+  --scrim: rgba(0, 0, 0, .4);
+  --shadow: 0 16px 40px rgba(0, 0, 0, .08);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, .05);
+}
+
+@media (max-width: 1600px) { :root { --rail: 248px; } }
+@media (min-width: 1800px) { :root { --rail: 288px; --control-h: 40px; --fs: 1.07; } }
+@media (min-width: 2300px) { :root { --rail: 316px; --control-h: 44px; --fs: 1.2; } }

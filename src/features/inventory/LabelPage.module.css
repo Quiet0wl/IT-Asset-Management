@@ -1,0 +1,14 @@
+.page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 32px 16px; }
+.bar { display: flex; gap: 8px; align-items: center; }
+.label { background: #fff; color: #111; border: 1px solid #111; width: 70mm; height: 36mm; padding: 4mm; display: grid; grid-template-columns: 28mm 1fr; gap: 3mm; align-items: center; }
+.label svg { width: 28mm; height: 28mm; }
+.co { font: 600 9pt var(--body); color: #444; }
+.name { font: 700 12pt var(--display); line-height: 1.15; margin: 1mm 0; }
+.serial { font: 500 9pt var(--body); letter-spacing: .08em; }
+.hint { font: 8pt var(--body); color: #666; margin-top: 1mm; }
+@media print {
+  .page { padding: 0; min-height: auto; display: block; }
+  .bar { display: none; }
+  .label { border: 0; margin: 0; }
+  @page { size: 70mm 36mm; margin: 0; }
+}

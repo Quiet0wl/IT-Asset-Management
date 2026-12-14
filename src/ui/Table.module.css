@@ -1,0 +1,141 @@
+.wrap { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: start; font-size: calc(12.5px * var(--fs)); font-weight: 600; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel-2); white-space: nowrap; }
+.table td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; overflow-wrap: normal; word-break: normal; }
+.nowrap { white-space: nowrap; }
+.fit { width: 1%; white-space: nowrap; }
+.clip { max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note { min-width: 150px; max-width: 280px; white-space: pre-line; overflow-wrap: anywhere; }
+.main { min-width: 210px; }
+
+.head { display: inline-flex; align-items: center; gap: 3px; }
+.sortBtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; display: inline-flex; align-items: center; gap: 4px; }
+.sortBtn:hover { color: var(--text); }
+.sortMark { font-size: calc(9px * var(--fs)); color: var(--accent-ink); }
+.filter { display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
+.filter:hover { background: var(--panel-3); color: var(--text); }
+.filterOn { color: var(--accent-ink); background: rgba(var(--accent-rgb), .16); }
+.filter[aria-expanded="true"] { color: var(--text); background: var(--panel-3); }
+
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 999px; padding-block: 2px; padding-inline: 10px 4px; font-size: calc(13px * var(--fs)); }
+.chip button { display: grid; place-items: center; width: 18px; height: 18px; border: 0; border-radius: 50%; background: none; color: var(--muted); padding: 0; }
+.chip button:hover { background: var(--panel-3); color: var(--text); }
+.clearAll { background: none; border: 0; color: var(--accent-ink); font-size: calc(13px * var(--fs)); padding: 2px 6px; }
+.clearAll:hover { text-decoration: underline; }
+.pager { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr.clickable { cursor: pointer; }
+.table tbody tr:hover td { background: var(--panel-2); }
+.actions { width: 1%; white-space: nowrap; text-align: end; }
+.primary { font-weight: 600; color: var(--text); }
+.primaryLink { font-weight: 600; color: var(--text); }
+.primaryLink:hover { color: var(--accent-ink); }
+.sub { display: block; color: var(--muted); font-size: calc(13px * var(--fs)); font-weight: 400; }
+.table td .sub { width: 0; min-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.num, .table th.num { text-align: end; font-variant-numeric: tabular-nums; }
+.compact td { padding: 8px 12px; }
+.compact th { padding: 8px 12px; }
+.foot { padding: 8px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: calc(13px * var(--fs)); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 1600px) {
+  .table th, .table td, .compact th, .compact td { padding-inline-start: 7px; padding-inline-end: 7px; }
+  .table th { white-space: normal; line-height: 1.25; vertical-align: bottom; font-size: calc(12px * var(--fs)); }
+  .head { gap: 1px; }
+  .filter { width: 18px; height: 18px; }
+  .table td { font-size: calc(14px * var(--fs)); }
+  .main { min-width: 160px; }
+  .actions button[aria-label]:has(> svg:only-child) { width: 26px; height: 26px; }
+  .compact th, .compact td { padding-inline-start: 7px; padding-inline-end: 7px; font-size: calc(14px * var(--fs)); }
+  .compact th { font-size: calc(12px * var(--fs)); }
+  .compact .main { min-width: 140px; }
+  .clip { max-width: 90px; }
+  .compact .clip { max-width: 100px; }
+  .note { min-width: 120px; max-width: 200px; }
+}
+@media (max-width: 760px) {
+  .hideSm { display: none; }
+  .table th, .table td { padding: 9px 10px; }
+}
+
+.filterToggle { display: none; }
+
+@media (max-width: 1023px) {
+  .cards { overflow: visible; background: none; border: 0; border-radius: 0; }
+  .cards .table, .cards .table tbody { display: block; width: 100%; }
+  .cards .table thead { display: none; }
+  .cards .table tbody tr {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 14px; width: 100%;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 8px;
+  }
+  .cards .table tbody tr:hover td { background: none; }
+  .cards .table td { display: inline-block; flex: 0 1 auto; padding: 0; border: 0; text-align: start; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: break-word; font-size: calc(13.5px * var(--fs)); }
+  .cards .table td::before { content: attr(data-label); margin-inline-end: 5px; color: var(--muted); font-size: calc(11.5px * var(--fs)); }
+  .cards .table td .sub { display: inline; margin: 0 4px; font-size: calc(12.5px * var(--fs)); white-space: normal; }
+  .cards .table td:has(.primaryLink), .cards .table tr:not(:has(.primaryLink)) td:first-child { order: -2; flex: 1 0 55%; font-size: calc(15px * var(--fs)); }
+  .cards .table td:has(.primaryLink)::before, .cards .table tr:not(:has(.primaryLink)) td:first-child::before,
+  .cards .table td.cardTop::before, .cards .table td.bare::before { content: none; }
+  .cards .table td.cardTop { order: -1; margin-inline-start: auto; color: var(--muted); font-size: calc(12.5px * var(--fs)); }
+  .cards .table td[data-empty], .cards [data-placeholder] { display: none; }
+  .cards .table td[colspan] { display: block; flex-basis: 100%; text-align: center; }
+  .cards .table td[colspan]::before { content: none; }
+  .cards .table td.actions { display: flex; flex-basis: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 6px; padding-top: 7px; margin-top: 3px; border-top: 1px solid var(--line); width: auto; }
+  .cards .table td.actions::before { content: none; }
+  .cards .table td.actions:empty { display: none; }
+  .cards .foot { border: 0; padding: 4px 2px; }
+  .cards .clip { max-width: none; white-space: normal; }
+
+  .cards .filterToggle {
+    display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; margin-bottom: 8px;
+    border: 1px solid var(--line-2); border-radius: 999px; background: var(--panel); color: var(--text); font-weight: 500;
+  }
+  .cards:not(:has(thead button)) .filterToggle { display: none; }
+  .filtersOpen::before { content: ""; position: fixed; inset: 0; z-index: 60; background: var(--scrim); }
+  .filtersOpen .table thead {
+    display: block; position: fixed; inset-inline-start: 0; inset-inline-end: 0; bottom: 0; z-index: 61; max-height: 70dvh; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--panel); border-radius: 20px 20px 0 0; border: 1px solid var(--line); border-bottom: 0;
+    padding: 14px 16px calc(76px + env(safe-area-inset-bottom));
+  }
+  .filtersOpen .table thead::before { content: attr(data-title); display: block; font: 700 calc(18px * var(--fs)) var(--display); color: var(--text); margin-bottom: 8px; }
+  .filtersOpen .table thead tr { display: flex; flex-direction: column; }
+  .filtersOpen .table thead th { display: flex; align-items: center; min-height: 48px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--line); background: none; font-size: calc(15px * var(--fs)); color: var(--text); white-space: normal; text-align: start; }
+  .filtersOpen .table thead th:not(:has(button)) { display: none; }
+  .filtersOpen .table thead th .head { width: 100%; justify-content: space-between; gap: 12px; }
+  .filtersOpen .table thead th .filter { width: 36px; height: 36px; }
+  .filtersOpen .filterToggle {
+    position: fixed; inset-inline-start: 16px; inset-inline-end: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 62; justify-content: center; height: 46px; margin: 0;
+    background: var(--text); color: var(--bg); border-color: var(--text);
+  }
+}
+
+:global([dir="rtl"]) .table td { unicode-bidi: plaintext; text-align: right; }
+:global([dir="rtl"]) .table td.num, :global([dir="rtl"]) .table td.actions { text-align: left; }
+
+@media (min-width: 1800px) {
+  .table th { padding: 12px 16px; }
+  .table td { padding: 13px 16px; }
+  .main { min-width: 240px; }
+  .clip { max-width: 240px; }
+  .note { max-width: 360px; }
+}
+@media (min-width: 2300px) {
+  .table th { padding: 14px 18px; }
+  .table td { padding: 15px 18px; }
+  .main { min-width: 280px; }
+  .clip { max-width: 320px; }
+  .note { max-width: 460px; }
+}
+
+@media (max-width: 760px) {
+  .cards .table td.hideSm { display: none; }
+}
+@media (min-width: 761px) and (max-width: 1023px) {
+  .cards .table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+  .cards .table tbody tr { margin-bottom: 0; height: 100%; align-content: flex-start; }
+  .cards .table tbody tr:has(td[colspan]) { grid-column: 1 / -1; }
+  .cards .foot { margin-top: 6px; }
+}
+
+@media (max-width: 1023px) {
+  :global([dir="rtl"]) .cards .table td::before { float: right; margin-inline-end: 0; margin-left: 5px; }
+}

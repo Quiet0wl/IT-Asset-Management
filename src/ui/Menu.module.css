@@ -1,0 +1,18 @@
+.wrap { display: inline-block; }
+.menu {
+  position: fixed; inset: auto; z-index: 200; min-width: 200px; overflow-y: auto; overscroll-behavior: contain;
+  list-style: none; margin: 0; padding: 6px; background: var(--panel); color: var(--text); border: 1px solid var(--line-2); border-radius: var(--r-lg); box-shadow: var(--shadow);
+  text-align: start; white-space: normal;
+}
+.item { width: 100%; display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 8px 10px; border-radius: var(--r-sm); text-align: start; color: var(--text); }
+.item:hover, .item:focus-visible { background: var(--panel-2); outline: none; }
+.item[aria-selected="true"] { font-weight: 600; color: var(--accent-ink); }
+.item:disabled { color: var(--muted); cursor: default; }
+.item:disabled:hover { background: none; }
+.reason { display: block; min-inline-size: 220px; font-size: calc(12.5px * var(--fs)); font-weight: 400; line-height: 1.35; }
+.danger { color: var(--bad); }
+.sep { height: 1px; background: var(--line); margin: 6px 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .menu { animation: drop .14s ease-out; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-4px); } }
+}
