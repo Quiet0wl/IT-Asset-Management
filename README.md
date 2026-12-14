@@ -4,6 +4,8 @@ An IT asset and custody system for a group of companies. It tracks every device 
 
 > Portfolio demo. All companies, people and devices are invented. The production version runs for a real organisation and is not public.
 
+**Live demo: [it-asset-management-demo.netlify.app](https://it-asset-management-demo.netlify.app)** (any email and password)
+
 ![Overview](screenshots/overview.png)
 
 ## Features
