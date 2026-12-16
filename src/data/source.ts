@@ -14,7 +14,7 @@ export interface AuthApi {
   getProfile(): Promise<Profile | null>;
   changeDefaultPassword(newPassword: string): Promise<void>;
   setLanguage(language: Language): Promise<void>;
-  // Demo only: shows the app as another role without signing out.
+  // Demo only: opens the app as a role, or switches to it when already signed in.
   setDemoRole?(role: DemoRole): Promise<void>;
 }
 

@@ -86,6 +86,7 @@ function trimItem(input: Partial<ItemInput>): Partial<Item> {
 }
 
 const SESSION_KEY = 'nukhbawi:prototype-session';
+const VISITOR_EMAIL = 'visitor@example.com';
 
 function openProfile(store: MemoryStore, email: string, role: DemoRole): void {
   const listed = store.users.find((u) => u.email.toLowerCase() === email.toLowerCase());
@@ -279,7 +280,7 @@ export function createMemorySource(seed: MemorySeed, store = new MemoryStore(see
         notify();
       },
       async setDemoRole(role) {
-        if (!session) throw new Error('Sign in first.');
+        session ??= { userId: `user-${VISITOR_EMAIL}`, email: VISITOR_EMAIL };
         openProfile(store, session.email, role);
         saveSession(session.email, role);
         notify();

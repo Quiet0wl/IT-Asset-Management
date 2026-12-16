@@ -897,9 +897,19 @@ describe('memory data source: demo sign-in', () => {
     expect(await db.auth.getProfile()).toMatchObject({ email: 'Visitor@example.com', role: 'admin', isOwner: true, mustChangePassword: false });
   });
 
+  it('opens as any role without an email, and again as another after signing out', async () => {
+    const db = seed();
+    await db.auth.setDemoRole!('viewer');
+    expect(await db.auth.getSession()).toMatchObject({ email: 'visitor@example.com' });
+    expect(await db.auth.getProfile()).toMatchObject({ role: 'viewer', isOwner: false });
+    await db.auth.signOut();
+    expect(await db.auth.getSession()).toBeNull();
+    await db.auth.setDemoRole!('owner');
+    expect(await db.auth.getProfile()).toMatchObject({ role: 'admin', isOwner: true });
+  });
+
   it('switches the role without signing out', async () => {
     const db = seed();
-    await expect(db.auth.setDemoRole!('viewer')).rejects.toThrow(/Sign in first/);
     await db.auth.signIn('visitor@example.com', 'anything');
     await db.auth.setDemoRole!('procurement');
     expect(await db.auth.getProfile()).toMatchObject({ role: 'procurement', isOwner: false });

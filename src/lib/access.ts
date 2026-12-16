@@ -1,3 +1,4 @@
+import type { DemoRole } from '@/data/source';
 import type { Role } from '@/data/types';
 import { PAGE_KEYS, seesAny, type PermissionKey, type Permissions } from './permissions';
 
@@ -8,6 +9,10 @@ export const ROLE_LABEL: Record<Role, string> = {
   procurement: 'Procurement',
 };
 export const ROLES: Role[] = ['admin', 'viewer', 'procurement_manager', 'procurement'];
+export const DEMO_ROLES: Array<{ role: DemoRole; label: string }> = [
+  { role: 'owner', label: 'Owner' },
+  ...ROLES.map((role) => ({ role, label: ROLE_LABEL[role] })),
+];
 
 export const SETTINGS_TABS: Array<{ to: string; label: string; key: PermissionKey | 'it' }> = [
   { to: '/settings/companies', label: 'Companies and branding', key: 'it' },

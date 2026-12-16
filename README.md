@@ -4,7 +4,7 @@ An IT asset and custody system for a group of companies. It tracks every device 
 
 > Portfolio demo. All companies, people and devices are invented. The production version runs for a real organisation and is not public.
 
-**Live demo: [it-asset-management-demo.netlify.app](https://it-asset-management-demo.netlify.app)** (any email and password)
+**Live demo: [it-asset-management-demo.netlify.app](https://it-asset-management-demo.netlify.app)** (pick a role to enter)
 
 ![Overview](screenshots/overview.png)
 
@@ -38,6 +38,6 @@ npm install
 npm run demo
 ```
 
-The demo runs in the browser on sample data, with no backend. Any email and password sign in, and the **Client view** button switches between roles.
+The demo runs in the browser on sample data, with no backend. Pick a role on the sign-in page to enter; the **Client view** button switches between roles.
 
 © 2026 Quiet0wl. All rights reserved.
