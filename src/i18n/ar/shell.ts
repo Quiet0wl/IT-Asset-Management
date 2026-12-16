@@ -17,6 +17,7 @@ export const shell: ArabicArea = {
     'Dark theme': 'المظهر الداكن',
     Demo: 'نسخة تجريبية',
     'Enter as {role}': 'الدخول بدور {role}',
+    Admin: 'مدير النظام',
     'Choose a role to open the system with sample data.': 'اختر دورًا لفتح النظام ببيانات تجريبية.',
     'Client view': 'عرض العميل',
     'Now viewing the system as {role}': 'تعرض الآن النظام بدور {role}',

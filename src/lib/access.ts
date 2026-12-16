@@ -10,8 +10,9 @@ export const ROLE_LABEL: Record<Role, string> = {
 };
 export const ROLES: Role[] = ['admin', 'viewer', 'procurement_manager', 'procurement'];
 export const DEMO_ROLES: Array<{ role: DemoRole; label: string }> = [
-  { role: 'owner', label: 'Owner' },
-  ...ROLES.map((role) => ({ role, label: ROLE_LABEL[role] })),
+  { role: 'owner', label: 'Admin' },
+  { role: 'admin', label: 'IT' },
+  { role: 'viewer', label: 'Viewer' },
 ];
 
 export const SETTINGS_TABS: Array<{ to: string; label: string; key: PermissionKey | 'it' }> = [
