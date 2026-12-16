@@ -1,6 +1,6 @@
 # IT Asset Management
 
-An IT asset and custody system for a group of companies. It tracks every device and accessory, who holds it, and the signed acknowledgement behind each handover.
+An IT asset management system for a group of companies. It tracks every device and accessory, who holds it, and the signed acknowledgement behind each handover.
 
 > Portfolio demo. All companies, people and devices are invented. The production version runs for a real organisation and is not public.
 
@@ -10,7 +10,7 @@ An IT asset and custody system for a group of companies. It tracks every device 
 
 ## Features
 
-- **Custody lifecycle:** stock, on hold, assigned, pending return, maintenance and damaged. Every move is tied to a signed document and logged.
+- **Assignment lifecycle:** stock, on hold, assigned, pending return, maintenance and damaged. Every move is tied to a signed document and logged.
 - **Documents:** acknowledgement, return and clearance forms generated as PDF and Word, in Arabic and English.
 - **OCR intake:** reads serial numbers from scans and device photos and matches them to the inventory.
 - **Dynamics 365 sync:** a scheduled job pulls employees, positions and departments from Dynamics 365.
